@@ -8,11 +8,31 @@
  * - Honeypot: if the hidden "hp_x" field is filled, replies ok and writes nothing.
  * - Dedupes by email (case-insensitive): a repeat sign-up returns { ok: true, already: true }.
  * - Uses a script lock so a TikTok spike can't write two rows at once.
+ * - Sends one plain "you're on the list" email to new sign-ups only (MailApp, no tracking).
+ *   Skips reserved test domains, and never blocks the sign-up if mail fails or the quota is hit.
  */
 
 const SHEET_NAME = 'Waitlist';
 const HEADERS = ['Joined (UTC)', 'Email', 'utm_source', 'utm_medium', 'utm_campaign'];
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+// Confirmation email. Plain text, no links that track, no images.
+const CONTACT_EMAIL = 'contact@coastlab.dev';
+const CONFIRM_SUBJECT = "you're on the Vault list";
+const CONFIRM_BODY = [
+  'hey!',
+  '',
+  "you're on the Vault waitlist. we'll email you the second it drops, so you and the group chat can start saving the moments worth replaying.",
+  '',
+  "that's it, nothing else to do.",
+  '',
+  '- Vault',
+  'coastlab.dev/vault',
+  '',
+  "didn't sign up, or want off the list? reply \"unsubscribe\" and we'll remove you.",
+].join('\n');
+// RFC 2606 / 6761 reserved names: never real inboxes, so don't spend quota on them.
+const FAKE_DOMAIN_RE = /(^|\.)(example\.(com|net|org)|test|invalid|localhost|example)$/;
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -33,9 +53,29 @@ function doPost(e) {
       if (found) return json_({ ok: true, already: true });
     }
     sheet.appendRow([new Date().toISOString(), email, utm_(p.utm_source), utm_(p.utm_medium), utm_(p.utm_campaign)]);
-    return json_({ ok: true, already: false });
   } finally {
     lock.releaseLock();
+  }
+  sendConfirmation_(email); // after the row is saved and the lock is released
+  return json_({ ok: true, already: false });
+}
+
+// One short email to the address they typed. Any failure (quota, bad address, Gmail outage)
+// is logged and swallowed so the sign-up still counts.
+function sendConfirmation_(email) {
+  try {
+    const domain = email.split('@')[1] || '';
+    if (FAKE_DOMAIN_RE.test(domain)) return;
+    if (MailApp.getRemainingDailyQuota() < 1) return;
+    MailApp.sendEmail({
+      to: email,
+      subject: CONFIRM_SUBJECT,
+      body: CONFIRM_BODY,
+      name: 'Vault',
+      replyTo: CONTACT_EMAIL,
+    });
+  } catch (err) {
+    console.warn('waitlist confirmation not sent: ' + err);
   }
 }
 
