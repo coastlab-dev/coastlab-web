@@ -23,13 +23,26 @@ Then sign up on the live page with your own email and look for the new row in th
 
 ## What lands in the Sheet
 
-| Joined (UTC) | Email | Source | Age 13+ | Page |
+| Joined (UTC) | Email | utm_source | utm_medium | utm_campaign |
 |---|---|---|---|---|
 
-**Source** comes from the link people used. Use tagged links in ads so you can see what worked:
+That's all that is stored. The 13+ checkbox is required to join but its answer isn't saved.
+The utm_* columns come from the link people used, so tag every bio link:
 
-- TikTok bio: `https://coastlab.dev/vault/waitlist?utm_source=tiktok&utm_campaign=bio`
-- TikTok ads: `https://coastlab.dev/vault/waitlist?utm_source=tiktok&utm_campaign=launch&utm_content=<ad name>`
+- TikTok bio: `https://coastlab.dev/vault/waitlist?utm_source=tiktok`
+- Instagram bio: `https://coastlab.dev/vault/waitlist?utm_source=instagram`
+- X bio: `https://coastlab.dev/vault/waitlist?utm_source=x`
+- Ads: `https://coastlab.dev/vault/waitlist?utm_source=tiktok&utm_medium=paid&utm_campaign=launch`
+
+Values are lowercased and cut to letters, digits, `.`, `_` and `-`, at most 40 characters.
+
+## Spam protection
+
+- Hidden honeypot field (`company`). The page drops filled-in submissions, and `Code.gs` replies
+  "ok" without writing a row, so bots don't learn they were caught.
+- Server-side checks in `Code.gs`: email format, required 13+ confirmation, de-duplication,
+  and a lock so bursts can't double-write. Apps Script has no built-in spam filter or CAPTCHA.
+  If junk rows show up anyway, the next step is Cloudflare Turnstile, which needs a free account.
 
 ## Notes
 

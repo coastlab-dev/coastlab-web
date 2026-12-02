@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
 import useReveal from '../hooks/useReveal'
 import { WAITLIST } from '../config'
-import { EMAIL_RE, joinWaitlist, waitlistReady } from '../lib/waitlist'
+import { EMAIL_RE, UTM_KEYS, joinWaitlist, readUtm, waitlistReady } from '../lib/waitlist'
 
 // Vault waitlist — coastlab.dev/vault/waitlist
 // Uses the Vault app's own brand (Comfortaa + Outfit, indigo accent, pink→indigo
@@ -26,7 +26,6 @@ export default function Waitlist() {
     <Layout theme="theme-vaultapp">
       <Hero />
       <Features />
-      <PlusBand />
       <BringTheChat />
       <Faq />
     </Layout>
@@ -44,12 +43,16 @@ function Hero() {
             <img src="/brand/vault/vault-mark.png" alt="" className="h-9 w-auto" />
             <img src="/brand/vault/vault-wordmark-white.png" alt="Vault" className="h-7 w-auto" />
           </div>
-          <h1 className="reveal va-display mt-8 text-[2.6rem] leading-[1.08] md:text-6xl md:leading-[1.05]">
+          <p className="reveal va-body mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-sm text-white/75">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#575AF7]" aria-hidden="true" />
+            iMessage app &middot; coming soon to iPhone
+          </p>
+          <h1 className="reveal va-display mt-5 text-[2.6rem] leading-[1.08] md:text-6xl md:leading-[1.05]">
             your group chat&rsquo;s inside jokes, <span className="va-grad-text">saved.</span>
           </h1>
           <p className="reveal va-body mt-6 text-lg md:text-xl text-white/70 max-w-xl leading-relaxed">
             Save the clips your friends can&rsquo;t stop quoting and send them back in one tap,
-            right inside iMessage. Now with shared vaults for the whole crew.
+            right inside iMessage. Start a shared vault for the whole crew.
           </p>
           <div className="reveal mt-9 max-w-md">
             <WaitlistForm id="hero" />
@@ -71,11 +74,17 @@ function WaitlistForm({ id }) {
   const [state, setState] = useState('idle') // idle | sending | done | error
   const [msg, setMsg] = useState('')
   const [already, setAlready] = useState(false)
+  // utm_source / utm_medium / utm_campaign from the bio link, read once on load.
+  const [utm] = useState(readUtm)
   const honey = useRef(null)
 
   async function submit(e) {
     e.preventDefault()
-    if (honey.current?.value) return // bot filled the hidden field
+    if (honey.current?.value) {
+      // A bot filled the hidden field. Look like it worked, save nothing.
+      setState('done')
+      return
+    }
     const clean = email.trim()
     if (!EMAIL_RE.test(clean)) {
       setState('error')
@@ -87,10 +96,11 @@ function WaitlistForm({ id }) {
       setMsg('Vault is for ages 13 and up. Tick the box to join.')
       return
     }
+    const data = new FormData(e.currentTarget)
     setState('sending')
     setMsg('')
     try {
-      const r = await joinWaitlist(clean, age)
+      const r = await joinWaitlist(data)
       setAlready(r.already)
       setState('done')
     } catch (err) {
@@ -139,11 +149,15 @@ function WaitlistForm({ id }) {
 
   const errId = `wl-err-${id}`
   return (
-    <form onSubmit={submit} noValidate className="va-body">
+    <form onSubmit={submit} noValidate className="va-body relative" aria-label="Join the Vault waitlist">
+      {UTM_KEYS.map((k) => (
+        <input key={k} type="hidden" name={k} value={utm[k]} />
+      ))}
       <div className="va-field flex flex-col sm:flex-row gap-2 p-1.5 rounded-[18px]">
-        <label htmlFor={`wl-email-${id}`} className="sr-only">Email</label>
+        <label htmlFor={`wl-email-${id}`} className="sr-only">Email address</label>
         <input
           id={`wl-email-${id}`}
+          name="email"
           type="email"
           inputMode="email"
           autoComplete="email"
@@ -162,22 +176,32 @@ function WaitlistForm({ id }) {
           {state === 'sending' ? 'Joining…' : 'Get early access'}
         </button>
       </div>
-      {/* honeypot */}
-      <input ref={honey} type="text" name="company" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+      {/* Honeypot: hidden from people and screen readers, bots tend to fill it.
+          Checked here and again in waitlist/Code.gs. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={`wl-company-${id}`}>Company</label>
+        <input ref={honey} id={`wl-company-${id}`} type="text" name="company" tabIndex={-1} autoComplete="off" />
+      </div>
       <label className="mt-4 flex items-start gap-3 text-sm text-white/60 cursor-pointer select-none">
         <input
           type="checkbox"
+          name="age13"
+          value="yes"
           checked={age}
           onChange={(e) => setAge(e.target.checked)}
           className="va-check mt-0.5 h-4 w-4 shrink-0"
         />
-        <span>
-          I&rsquo;m 13 or older, and I&rsquo;m OK getting emails about Vault. Unsubscribe anytime.{' '}
-          <Link to="/privacy#waitlist" className="underline decoration-white/30 hover:text-white">Privacy</Link>
-        </span>
+        <span>I&rsquo;m 13 or older, and I&rsquo;m OK getting emails about Vault.</span>
       </label>
-      <p id={errId} className="mt-3 min-h-[1.25rem] text-sm text-[#FF6BB5]" aria-live="polite">
+      <p id={errId} className="mt-3 min-h-[1.25rem] text-sm text-[#FF6BB5]" role="alert">
         {state === 'error' ? msg : ''}
+      </p>
+      <p className="text-xs leading-relaxed text-white/50">
+        We&rsquo;ll only use your email to tell you about Vault, like when it launches, and we
+        note which link you came from. Unsubscribe anytime.{' '}
+        <Link to="/privacy#waitlist" className="underline decoration-white/30 hover:text-white">
+          Privacy Policy
+        </Link>
       </p>
     </form>
   )
@@ -272,44 +296,6 @@ function Features() {
   )
 }
 
-/* ---------------------------------------------------------------- plus */
-
-const perks = ['Save up to 50 clips', 'Clips up to 20 seconds', 'Your photo in the player', 'Gradient clip colors']
-
-function PlusBand() {
-  return (
-    <section className="border-t border-white/10">
-      <div className="mx-auto max-w-content px-6 py-20 md:py-24">
-        <div className="reveal va-plus-card rounded-[28px] p-7 md:p-12 grid md:grid-cols-[1.1fr_.9fr] gap-10 items-center">
-          <div>
-            <div className="flex items-center gap-2 text-[#F0B649]">
-              <Sparkle className="h-5 w-5" />
-              <span className="va-display text-lg">Vault Plus</span>
-            </div>
-            <h2 className="va-display mt-4 text-3xl md:text-[2.6rem] leading-tight text-white">
-              pay once. it&rsquo;s yours.
-            </h2>
-            <p className="va-body mt-4 text-white/70 text-lg max-w-lg">
-              Vault is free. If your vault fills up, Plus is a one-time $9.99 upgrade. No
-              subscription, ever.
-            </p>
-          </div>
-          <ul className="va-body grid gap-3">
-            {perks.map((p) => (
-              <li key={p} className="flex items-center gap-3 rounded-2xl bg-black/30 border border-white/10 px-4 py-3 text-white/90">
-                <span className="grid place-items-center h-7 w-7 rounded-lg bg-[#F0B649]/15 text-[#F0B649]">
-                  <Sparkle className="h-3.5 w-3.5" />
-                </span>
-                {p}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* ---------------------------------------------------------------- bring the chat */
 
 function BringTheChat() {
@@ -332,7 +318,7 @@ function BringTheChat() {
 
 const faqs = [
   ['When does Vault launch?', 'Soon. Everyone on the list gets an email the day it’s on the App Store.'],
-  ['Is it free?', 'Yes. Vault is free. Vault Plus is an optional one-time upgrade for more and longer clips.'],
+  ['Is it free?', 'Yes, Vault is free to download.'],
   ['Do I need an account?', 'No. Vault uses your iCloud, and your clips live in your own iCloud storage, not on our servers.'],
   ['Android?', 'Vault lives inside iMessage, so it’s iPhone only.'],
 ]
@@ -438,22 +424,6 @@ function HeroPhone() {
           </div>
         </div>
       </div>
-      {/* floating Plus clip card */}
-      <div className="absolute -left-10 md:-left-16 bottom-24 w-[178px] rounded-[16px] bg-[#1C1C1C] p-3 va-float shadow-2xl border border-white/10 va-body text-white">
-        <Wave color="#F0B649" n={22} h={30} />
-        <div className="mt-2 flex items-end justify-between">
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="text-[13px] font-semibold truncate">the full rant</span>
-              <span className="rounded-[4px] border border-[#F0B649] px-1 text-[8px] font-bold tracking-wider text-[#F0B649]">PLUS</span>
-            </div>
-            <div className="mt-1 flex items-center gap-1 text-[10.5px] text-white/55">
-              <Face l="A" size={14} /> Ari · <span className="text-[#F0B649] font-semibold">0:18</span>
-            </div>
-          </div>
-          <span className="grid place-items-center h-7 w-7 rounded-full bg-[#575AF7]"><PlayIcon /></span>
-        </div>
-      </div>
     </div>
   )
 }
@@ -519,13 +489,6 @@ function Wave({ color, n = 24, h = 28, progress = 1 }) {
 
 /* ---------------------------------------------------------------- icons */
 
-function Sparkle({ className = '' }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
-      <path d="M12 2c.6 4.8 2.7 7.4 8 8.2v1.6c-5.3.8-7.4 3.4-8 8.2h-1.6c-.6-4.8-2.7-7.4-8-8.2v-1.6c5.3-.8 7.4-3.4 8-8.2H12Z" />
-    </svg>
-  )
-}
 function Chevron() {
   return (
     <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
