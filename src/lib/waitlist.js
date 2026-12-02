@@ -34,7 +34,7 @@ export function readUtm(search = typeof window === 'undefined' ? '' : window.loc
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
 
 // Takes the submitted <form>'s FormData (email, age13, the utm_* hidden fields and the
-// "company" honeypot). Resolves { already } on success. Throws Error with a short,
+// "hp_x" honeypot). Resolves { already } on success. Throws Error with a short,
 // user-facing message otherwise.
 // The body is form-encoded so the browser sends a "simple" request (no CORS preflight,
 // which Apps Script can't answer). Apps Script replies through a redirect to
@@ -46,7 +46,7 @@ export async function joinWaitlist(formData) {
   const body = new URLSearchParams()
   body.set('email', String(formData.get('email') || '').trim())
   body.set('age13', formData.get('age13') === 'yes' ? 'yes' : 'no')
-  body.set('company', String(formData.get('company') || ''))
+  body.set('hp_x', String(formData.get('hp_x') || ''))
   for (const k of UTM_KEYS) body.set(k, cleanUtm(formData.get(k)))
   let res
   try {

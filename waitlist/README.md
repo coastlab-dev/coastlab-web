@@ -38,7 +38,7 @@ Values are lowercased and cut to letters, digits, `.`, `_` and `-`, at most 40 c
 
 ## Spam protection
 
-- Hidden honeypot field (`company`). The page drops filled-in submissions, and `Code.gs` replies
+- Hidden honeypot field (`hp_x`, `display:none`, label "Leave this empty", so autofill can't reach it). The page drops filled-in submissions, and `Code.gs` replies
   "ok" without writing a row, so bots don't learn they were caught.
 - Server-side checks in `Code.gs`: email format, required 13+ confirmation, de-duplication,
   and a lock so bursts can't double-write. Apps Script has no built-in spam filter or CAPTCHA.

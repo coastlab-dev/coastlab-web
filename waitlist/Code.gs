@@ -5,7 +5,7 @@
  * Columns: Joined (UTC) | Email | utm_source | utm_medium | utm_campaign
  * - Stores the email and which link it came from (utm_*), nothing else.
  * - Rejects malformed emails and anyone who didn't confirm 13+ (the answer itself isn't stored).
- * - Honeypot: if the hidden "company" field is filled, replies ok and writes nothing.
+ * - Honeypot: if the hidden "hp_x" field is filled, replies ok and writes nothing.
  * - Dedupes by email (case-insensitive): a repeat sign-up returns { ok: true, already: true }.
  * - Uses a script lock so a TikTok spike can't write two rows at once.
  */
@@ -16,10 +16,10 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
-  if (p.company) return json_({ ok: true, already: false }); // bot: look fine, save nothing
+  if (p.hp_x) return json_({ ok: true, already: false }); // bot: look fine, save nothing
 
   const email = String(p.email || '').trim().toLowerCase().slice(0, 254);
-  if (!EMAIL_RE.test(email) || /^[=+\-@]/.test(email)) return json_({ ok: false, error: 'invalid_email' });
+  if (!EMAIL_RE.test(email) || /^[=+\-@']/.test(email)) return json_({ ok: false, error: 'invalid_email' });
   if (p.age13 !== 'yes') return json_({ ok: false, error: 'age' });
 
   const lock = LockService.getScriptLock();
@@ -56,7 +56,8 @@ function sheet_() {
 }
 
 // Same rule as cleanUtm in src/lib/waitlist.js: lowercase letters, digits, . _ - only,
-// at most 40 characters. Nothing left can start a Sheets formula.
+// at most 40 characters. That drops = + @ ' and leading dashes, so nothing left can start
+// a Sheets formula or break a CSV / Excel export.
 function utm_(v) {
   return String(v || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').replace(/^-+/, '').slice(0, 40);
 }

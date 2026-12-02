@@ -13,7 +13,7 @@ const features = [
   { icon: IconShield, title: 'Private by design', body: 'Your clips live in your own iCloud, not on a company server.' },
   { icon: IconFilm, title: 'Upload audio from video', body: 'Upload, extract and trim audio from your favorite videos.' },
   { icon: IconBookmark, title: "Save friends' Vault clips", body: "Add friends' Vault clips to your own Vault." },
-  { icon: IconUsers, title: 'Shared Vaults', body: 'Build a running audio collection with friends or family.', soon: true },
+  { icon: IconUsers, title: 'Shared Vaults', body: 'Build a running audio collection with friends or family.' },
 ]
 
 const steps = [

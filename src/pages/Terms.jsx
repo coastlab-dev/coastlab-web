@@ -184,7 +184,7 @@ const sections = [
   {
     heading: 'Limits, changes, and availability',
     blocks: [
-      { p: 'Vault may set limits on how it is used. For example, it may limit how many clips you can store (currently 20), how long a clip can be (currently 15 seconds), what file types it accepts, and how often you can submit reports. We may change these limits.' },
+      { p: 'Vault may set limits on how it is used. For example, it may limit how many clips you can store (currently 20), how long a clip can be (currently 10 seconds), what file types it accepts, and how often you can submit reports. We may change these limits.' },
       { p: 'We may add, change, or remove features, or discontinue Vault entirely, at any time. Vault depends on Apple services and on your device, operating system, and network connection, so it may sometimes be unavailable, slow, or not work as expected. We do not guarantee that Vault will always be available or that any particular feature will remain available.' },
       { p: 'We may release updates. Some updates may be required to keep using Vault. Updates are covered by these Terms unless they come with their own terms.' },
     ],

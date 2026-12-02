@@ -176,11 +176,12 @@ function WaitlistForm({ id }) {
           {state === 'sending' ? 'Joining…' : 'Get early access'}
         </button>
       </div>
-      {/* Honeypot: hidden from people and screen readers, bots tend to fill it.
-          Checked here and again in waitlist/Code.gs. */}
-      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
-        <label htmlFor={`wl-company-${id}`}>Company</label>
-        <input ref={honey} id={`wl-company-${id}`} type="text" name="company" tabIndex={-1} autoComplete="off" />
+      {/* Honeypot: display:none, so people, screen readers and browser autofill never
+          reach it, and its name and label match no autofill field. Simple bots that fill
+          every input still fill it. Checked here and again in waitlist/Code.gs. */}
+      <div aria-hidden="true" className="hidden">
+        <label htmlFor={`wl-hp-${id}`}>Leave this empty</label>
+        <input ref={honey} id={`wl-hp-${id}`} type="text" name="hp_x" tabIndex={-1} autoComplete="off" defaultValue="" />
       </div>
       <label className="mt-4 flex items-start gap-3 text-sm text-white/60 cursor-pointer select-none">
         <input
