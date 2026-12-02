@@ -48,5 +48,6 @@ Values are lowercased and cut to letters, digits, `.`, `_` and `-`, at most 40 c
 
 - Repeat sign-ups don't create duplicate rows. The visitor sees "you're already in".
 - If you edit `Code.gs` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
+- New sign-ups get one plain "you're on the list" email from your Google account (sender name "Vault", replies go to contact@coastlab.dev). Repeat sign-ups, honeypot hits and reserved test domains (example.com, .test and so on) get no email. A free Gmail account can send about 100 of these a day. Past that, sign-ups still save and the email is skipped.
 - The Sheet holds personal data (emails). Keep it private, and delete the list once you've sent the launch email or no longer need it, as the Privacy Policy says.
 - Google Sheets has no "send email to everyone" button. For the launch email, export the Email column to a CSV and import it into your email tool, or use a mail-merge add-on.
