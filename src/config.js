@@ -9,7 +9,7 @@ export const COMPANY_LEGAL = 'CoastLab Development LLC'
 // Until it is set, the form says the waitlist isn't open yet instead of
 // pretending to save the email.
 export const WAITLIST = {
-  endpoint: '',
+  endpoint: 'https://script.google.com/macros/s/AKfycbwi-BzkTXmnbhzDPHiQuZIBvtNaTDNJslm9CcJ2IqoJoCVB98GJHNkiOOdI-Wanq2-j/exec',
   // Shown in the Privacy Policy as the service that stores waitlist emails.
   providerName: 'Google',
   // Public URL people share with their group chat.
