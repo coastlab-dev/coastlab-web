@@ -27,7 +27,7 @@ const sections = [
       },
       { sub: 'b. iCloud storage and sync (CloudKit)' },
       {
-        p: `Clips you create are uploaded to your own private iCloud database associated with your Apple Account, using Apple’s CloudKit. This is used to back up your clips and to enable sharing. Vault stores these clips only in your private iCloud database — never in a public database. We (${COMPANY_LEGAL}) cannot see the contents of your private iCloud data; it is governed by Apple’s iCloud terms and your device’s iCloud settings.`,
+        p: `Clips you create are uploaded to your own private iCloud database associated with your Apple Account, using Apple’s CloudKit. This is used to back up your clips and to enable sharing. Vault stores your clips only in your private iCloud database, never in a public database. (Vault does use its public iCloud database for two small things that contain no clips: invite records for shared vaults and our ban list. See sections l and “Content moderation and bans” below.) We (${COMPANY_LEGAL}) cannot see the contents of your private iCloud data; it is governed by Apple’s iCloud terms and your device’s iCloud settings.`,
       },
       { sub: 'c. Sharing clips (CKShare and iMessage)' },
       {
@@ -53,7 +53,7 @@ const sections = [
       },
       { sub: 'f. App Lock (Face ID / Touch ID)' },
       {
-        p: 'If you enable App Lock, Vault uses Face ID, Touch ID, or your device passcode to unlock the app. This authentication is handled entirely by iOS. Vault never receives or stores your biometric data.',
+        p: 'If you enable App Lock, Vault uses Face ID, Touch ID, or your device passcode to unlock the app and the Vault iMessage drawer in Messages. This authentication is handled entirely by iOS. Vault never receives or stores your biometric data.',
       },
       { sub: 'g. Blocking and hiding' },
       {
@@ -64,7 +64,7 @@ const sections = [
       },
       { sub: 'h. Reporting content' },
       {
-        p: 'If you report a clip, Vault sends a report to our report‑handling provider, Formspree, so we can review potential abuse. A report includes the clip’s name, the clip’s identifier, the sender’s Apple user record identifier, a timestamp, and the description you write. This information is used solely to review reports and enforce our content and safety rules. (The reported audio itself is not transmitted with the report.)',
+        p: 'If you report a clip or a shared vault, Vault sends a report to our report‑handling provider, Formspree, which emails it to CoastLab. We review every report within 24 hours. A report includes the clip’s name, the clip’s identifier, the sender’s Apple user record identifier, a timestamp, and the description you write. This information is used solely to review reports and enforce our content and safety rules. (The reported audio itself is not transmitted with the report.)',
       },
       { sub: 'i. Microphone' },
       {
@@ -77,6 +77,22 @@ const sections = [
       { sub: 'k. Analytics' },
       {
         p: 'Vault includes an analytics framework, but it is turned off by default and currently collects nothing — no usage events are recorded, stored, or transmitted. If we ever enable analytics, we will update this Privacy Policy and the App Store privacy disclosures before doing so.',
+      },
+      { sub: 'l. Shared Vaults' },
+      {
+        p: 'Vault lets you create and join shared vaults: group collections of clips shared with other people through an iCloud share link you send in iMessage. When you create a shared vault, it is stored in your private iCloud database and shared with the members who join. Please note:',
+      },
+      {
+        list: [
+          <><strong className="text-white/85">Read‑write membership:</strong> shared‑vault content is read‑write between members. Any member can add clips, and any member can delete any clip in that vault, rename the vault, or change its cover image.</>,
+          <><strong className="text-white/85">Visible display names:</strong> members of a shared vault can see each other’s display names (or, if no display name is set, the name associated with your Apple Account) and an avatar colour.</>,
+          <><strong className="text-white/85">Offline caching beyond 24 hours:</strong> unlike single clips you receive in a chat, clips in shared vaults are cached on your device beyond 24 hours so the vault stays available offline. This cached copy is removed when you leave or delete the vault, clear Vault’s data, or remove the app.</>,
+          <><strong className="text-white/85">Invite links:</strong> when you invite people to a shared vault, Vault stores a small invite record in Vault’s public iCloud database. It contains a random code, the one‑time links used to join, the date it was made, and Apple’s identifier for the vault’s owner. It contains no clips, titles or names. When you reset the link, remove someone or delete the vault, the record is emptied and kept, so that an old link can never be reused. Our ban list (identifiers of banned clips or senders) is also kept in the public database.</>,
+        ],
+      },
+      { sub: 'm. Purchases (Vault Plus)' },
+      {
+        p: `Vault Plus is a one‑time in‑app purchase. Purchases, restores, and refunds are processed entirely by Apple through the App Store. ${COMPANY_LEGAL} does not receive your payment details. Vault checks your purchase on your device using Apple’s StoreKit and stores only whether Vault Plus is unlocked, in Vault’s shared app storage on your device. No purchase or receipt information is sent to us or to any other third party.`,
       },
     ],
   },
@@ -104,9 +120,11 @@ const sections = [
       {
         list: [
           <><strong className="text-white/85">Apple (iCloud / CloudKit / iMessage):</strong> to store, sync, and share your clips and to deliver messages. This data is handled under Apple’s privacy policy.</>,
+          <><strong className="text-white/85">Apple (App Store):</strong> processes Vault Plus purchases, restores, and refunds under Apple’s terms and privacy policy. We do not receive your payment details.</>,
           <><strong className="text-white/85">People you share clips with:</strong> recipients receive the clips you send, along with your display name or Apple Account name as described above.</>,
-          <><strong className="text-white/85">Formspree:</strong> receives the abuse reports you submit, so we can review them.</>,
-          <><strong className="text-white/85">Google:</strong> stores the Vault waitlist (emails people enter on our website) in a private Google Sheet. See “Vault waitlist (website)” below.</>,
+          <><strong className="text-white/85">Members of your shared vaults:</strong> see the clips you add to a shared vault and your display name or Apple Account name, as described above.</>,
+          <><strong className="text-white/85">Formspree:</strong> receives the abuse reports you submit and emails them to us, so we can review them.</>,
+          <><strong className="text-white/85">Google:</strong> stores the Vault waitlist (emails people enter on our website) in a private Google Sheet and sends the waitlist confirmation email. See “Vault waitlist (website)” below.</>,
           <><strong className="text-white/85">Legal and safety:</strong> we may disclose information if required by law or to protect the rights, safety, or property of Vault, our users, or the public.</>,
         ],
       },
@@ -116,7 +134,10 @@ const sections = [
     heading: 'Content moderation and bans',
     blocks: [
       {
-        p: 'To keep Vault safe, we maintain a ban list. When a clip is opened, Vault checks whether the sender or the specific clip has been banned for abuse, and blocks playback if so. This check uses non‑content identifiers (a sender identifier and/or a clip identifier).',
+        p: 'To keep Vault safe, we maintain a ban list. When a clip is opened, Vault checks whether the sender or the specific clip has been banned for abuse, and blocks playback if so. This check uses non‑content identifiers (a sender identifier and/or a clip identifier). The ban list is kept in Vault’s public iCloud database.',
+      },
+      {
+        p: 'Vault has zero tolerance for objectionable content or abusive users. Reports are emailed to CoastLab and reviewed within 24 hours. When a report is valid, we remove the content by adding it to the ban list and, where needed, remove the user’s access by banning the sender.',
       },
     ],
   },
@@ -127,6 +148,8 @@ const sections = [
         list: [
           <><strong className="text-white/85">Clips on your device and in your private iCloud:</strong> kept until you delete them or remove the app. Deleting a clip removes it from your device and requests deletion of the corresponding iCloud record.</>,
           <><strong className="text-white/85">Shared clips:</strong> when you delete a clip, recipients lose access as their cached copy expires (within about 24 hours).</>,
+          <><strong className="text-white/85">Shared vaults:</strong> using “Delete All Data” deletes the shared vaults you own for everyone, and leaves the vaults you joined (your membership and the clips you added by copy are removed from your side) while they remain for the other members. Leaving a vault you own hides it from your own list but keeps it for everyone else; only “Delete Vault” removes it for everyone.</>,
+          <><strong className="text-white/85">What Delete All Data keeps:</strong> Delete All Data doesn’t remove your block list, your display name, or emptied invite records, which hold no content.</>,
           <><strong className="text-white/85">Reports:</strong> retained by us and Formspree as needed to review abuse and keep records of enforcement.</>,
           <><strong className="text-white/85">Age‑check result and preferences:</strong> kept on your device until you remove the app.</>,
         ],
@@ -180,7 +203,7 @@ const sections = [
         p: 'If you join the Vault waitlist at coastlab.dev/vault/waitlist, we collect the email address you enter, your confirmation that you are 13 or older, the date you signed up, and which link brought you to the page (for example, a TikTok ad or our TikTok profile). We do not collect your name, phone number, or anything from the Vault app through the waitlist.',
       },
       {
-        p: `We use this information only to email you about Vault, such as when it launches on the App Store. We do not sell it or share it with advertisers. The list is stored in a private Google Sheet, so ${WAITLIST.providerName} stores it for us as our service provider.`,
+        p: `We use this information only to email you about Vault: one confirmation email right after you sign up (sent from our Google account, with no tracking), and later news such as when Vault launches on the App Store. We do not sell it or share it with advertisers. The list is stored in a private Google Sheet, so ${WAITLIST.providerName} stores it for us as our service provider.`,
       },
       {
         p: (
@@ -193,13 +216,16 @@ const sections = [
           </>
         ),
       },
+      {
+        p: 'The rest of coastlab.dev has no accounts, cookies, or analytics. The site is hosted on GitHub Pages, and pages load fonts from Google Fonts, so your browser sends your IP address to GitHub and Google when you visit.',
+      },
     ],
   },
   {
     heading: 'Security',
     blocks: [
       {
-        p: 'Clips are stored within your device’s app sandbox and your private iCloud database, protected by your device and Apple Account security. App Lock adds optional Face ID/Touch ID protection. No method of storage or transmission is completely secure, but we work to protect your information using reasonable safeguards.',
+        p: 'Clips are stored within your device’s app sandbox and your private iCloud database, protected by your device and Apple Account security. App Lock adds optional Face ID/Touch ID protection to the app and the Vault iMessage drawer. No method of storage or transmission is completely secure, but we work to protect your information using reasonable safeguards.',
       },
     ],
   },
@@ -242,10 +268,12 @@ export default function Privacy() {
   return (
     <LegalPage
       title="Vault — Privacy Policy"
-      updated="November 27, 2026"
+      effective="December 4, 2026"
+      updated="December 4, 2026"
       intro={[
         `Vault (“Vault,” “we,” “us,” or “our”) is a voice‑clip app developed by ${COMPANY_LEGAL} that lets you record, import, organize, and share short audio clips, including through an iMessage extension. This Privacy Policy explains what information Vault handles, how it is used, and the choices you have.`,
         'We designed Vault to keep your data on your own device and in your own private iCloud account wherever possible. Vault does not have its own user accounts, does not sell your data, and does not use your data for advertising.',
+        'This policy also covers our website, coastlab.dev, including the Vault waitlist.',
       ]}
       sections={sections}
       footer={<>See also the <A href="/terms">Vault Terms of Service</A>.</>}
