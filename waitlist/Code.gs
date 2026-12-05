@@ -31,11 +31,13 @@ const DOMAIN_PER_HOUR = 10; // more new sign-ups than this from one domain in an
 const HOUR_MS = 60 * 60 * 1000;
 const DAY_MS = 24 * HOUR_MS;
 const MAIL_LOG_KEY = 'confirmSends'; // Script Properties: JSON list of send times (ms), last 24 h
-// Big consumer webmail. Real fans sign up from these in bulk during a spike, so the per-domain
-// rule skips them. The hourly and daily totals above still apply to them.
+// Big consumer webmail, exempt from the per-domain rule only. Keep this list fixed (Architect
+// approved exactly these 12). The per-domain rule is there to slow bombing through throwaway or
+// custom domains; real fans sign up from these in bulk. MAIL_PER_HOUR and MAIL_PER_DAY still
+// limit every send, Gmail included, and every row is saved whatever the caps do.
 const COMMON_DOMAINS = [
   'gmail.com', 'googlemail.com', 'icloud.com', 'me.com', 'mac.com', 'outlook.com',
-  'hotmail.com', 'live.com', 'msn.com', 'yahoo.com', 'aol.com', 'proton.me', 'protonmail.com',
+  'hotmail.com', 'live.com', 'yahoo.com', 'aol.com', 'proton.me', 'protonmail.com',
 ];
 
 // Confirmation email. Plain text, no links that track, no images.

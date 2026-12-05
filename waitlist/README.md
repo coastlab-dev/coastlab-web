@@ -60,9 +60,13 @@ Every sign-up is still saved to the Sheet; past a cap only the email is skipped.
 | Emails per rolling 24 hours, all sign-ups | 80 | `MAIL_PER_DAY` |
 | New sign-ups from one email domain in an hour before that domain's emails stop | 10 | `DOMAIN_PER_HOUR` |
 
-- Big webmail domains (gmail.com, icloud.com, outlook.com, yahoo.com and the others in
-  `COMMON_DOMAINS`) skip the per-domain rule, because real fans sign up from them in bulk.
-  The hourly and daily totals still cover them.
+- Exactly these 12 webmail domains (`COMMON_DOMAINS` in `Code.gs`) skip the per-domain rule:
+  gmail.com, googlemail.com, icloud.com, me.com, mac.com, outlook.com, hotmail.com, live.com,
+  yahoo.com, aol.com, proton.me, protonmail.com. Why: the per-domain cap is there to slow
+  bombing through throwaway or custom domains, and real fans sign up from these in bulk during
+  a spike. The 20/hour and 80/day caps still limit every send, Gmail included. Keep the list
+  fixed; don't add domains without Architect's OK.
+- Whatever the caps do, every sign-up row is still saved.
 - The send log lives in **Project Settings → Script Properties** as `confirmSends` (a list of
   send times from the last 24 hours). Per-domain counts live in the script cache and expire
   after an hour. To reset the caps, delete the `confirmSends` property.
