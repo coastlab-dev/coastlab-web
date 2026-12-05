@@ -62,8 +62,8 @@ function Hero() {
         <div className="reveal flex justify-center md:justify-end">
           <VaultPhone
             eager
-            src="/brand/vault/screens/waitlist-shared-list.webp"
-            alt="Vault's Shared tab with three group vaults"
+            src="/brand/vault/screens/waitlist-friday-night.webp"
+            alt="The Friday Night shared vault with six clips from the crew"
           />
         </div>
       </div>
@@ -289,7 +289,7 @@ function Features() {
               <div className="va-art rounded-2xl p-4 h-[148px] flex items-center justify-center">{f.art}</div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="va-display text-xl">{f.title}</h3>
+                  <h3 className="va-display text-xl text-balance">{f.title}</h3>
                   {f.isNew && <span className="va-new">new</span>}
                 </div>
                 <p className="va-body mt-2 text-white/65 leading-relaxed">{f.body}</p>

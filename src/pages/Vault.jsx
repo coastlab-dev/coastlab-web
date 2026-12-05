@@ -35,7 +35,7 @@ const steps = [
     k: 'play',
     src: `${SCREENS}/step-play.webp`,
     alt: 'The Vault player playing "NO WAY" from Jay, with Save Clip',
-    title: 'they tap it. it plays. they save it.',
+    title: 'they tap it. it\u00a0plays. they save it.', // nbsp keeps "it plays" together
     body: 'It plays right in Messages, and friends with Vault can save it to their own.',
   },
 ]
@@ -165,10 +165,11 @@ function HowItWorks() {
           {steps.map((s) => (
             <div key={s.k} className="reveal va-card w-full max-w-md mx-auto lg:max-w-none p-4 flex flex-col gap-5">
               <div className="va-art rounded-2xl px-3 py-6 flex justify-center">
-                <VaultPhone src={s.src} alt={s.alt} />
+                {/* 220px below lg so the stacked cards stay short; unchanged from lg up. */}
+                <VaultPhone src={s.src} alt={s.alt} width="w-[220px] lg:w-[300px]" />
               </div>
               <div className="px-2 pb-2">
-                <h3 className="va-display text-xl">{s.title}</h3>
+                <h3 className="va-display text-xl text-balance">{s.title}</h3>
                 <p className="va-body mt-2 text-base text-white/70 leading-relaxed">{s.body}</p>
               </div>
             </div>
@@ -222,7 +223,7 @@ function Features() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(([title, body]) => (
             <div key={title} className="reveal va-card p-6">
-              <h3 className="va-display text-xl">{title}</h3>
+              <h3 className="va-display text-xl text-balance">{title}</h3>
               <p className="va-body mt-2 text-base text-white/70 leading-relaxed">{body}</p>
             </div>
           ))}
@@ -260,8 +261,8 @@ function Plus() {
             </div>
             <div className="flex justify-center md:justify-end">
               <VaultPhone
-                src={`${SCREENS}/plus.webp`}
-                alt="Vault Plus: save up to 50 clips, clips up to 20 seconds"
+                src={`${SCREENS}/plus-vault-row.webp`}
+                alt="A shared vault with a Vault Plus clip marked by a gold sparkle"
               />
             </div>
           </div>
