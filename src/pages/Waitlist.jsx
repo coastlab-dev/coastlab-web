@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import Layout from '../components/Layout'
+import VaultPhone from '../components/VaultPhone'
 import useReveal from '../hooks/useReveal'
 import { WAITLIST } from '../config'
 import { EMAIL_RE, UTM_KEYS, joinWaitlist, readUtm, waitlistReady } from '../lib/waitlist'
@@ -59,7 +60,11 @@ function Hero() {
           </div>
         </div>
         <div className="reveal flex justify-center md:justify-end">
-          <HeroPhone />
+          <VaultPhone
+            eager
+            src="/brand/vault/screens/waitlist-shared-list.webp"
+            alt="Vault's Shared tab with three group vaults"
+          />
         </div>
       </div>
     </section>
@@ -319,7 +324,7 @@ function BringTheChat() {
 
 const faqs = [
   ['When does Vault launch?', 'Soon. Everyone on the list gets an email the day it’s on the App Store.'],
-  ['Is it free?', 'Yes, Vault is free to download.'],
+  ['Is it free?', 'Yes, Vault is free to download. Vault Plus is an optional one-time $9.99 purchase for 20-second clips and room for 50 clips.'],
   ['Do I need an account?', 'No. Vault uses your iCloud, and your clips live in your own iCloud storage, not on our servers.'],
   ['Android?', 'Vault lives inside iMessage, so it’s iPhone only.'],
 ]
@@ -350,14 +355,6 @@ function Faq() {
 
 /* ---------------------------------------------------------------- phone art */
 
-const crews = [
-  { t: 'the boys', faces: ['J', 'M'], more: 3, cover: 'linear-gradient(135deg,#FF2D78,#5856D6)', nw: 3 },
-  { t: 'lake trip ’26', faces: ['S', 'M'], more: 1, cover: 'linear-gradient(135deg,#2BB3C0,#1E5A8C)', clips: 21 },
-  { t: 'roommates', faces: ['M', 'T'], nw: 1 },
-  { t: 'bio lab group', faces: ['R', 'M', 'L'], more: 1, clips: 7 },
-  { t: 'cousins', faces: ['A', 'B'], more: 4, cover: 'linear-gradient(135deg,#F7B267,#F25F5C)', nw: 5 },
-  { t: '2am voice notes', faces: ['M', 'Z'], clips: 5 },
-]
 const FACE = { J: '#F08A24', M: '#18A999', S: '#2D9CDB', T: '#E5487A', R: '#8E6CEF', L: '#5C6BC0', A: '#E5487A', B: '#2BB3C0', Z: '#E5487A' }
 
 function Face({ l, size = 22 }) {
@@ -383,49 +380,6 @@ function Faces({ list, more }) {
         </span>
       ) : null}
     </span>
-  )
-}
-
-function HeroPhone() {
-  return (
-    <div className="relative">
-      <div className="va-phone relative w-[290px] h-[600px] rounded-[48px] p-[10px]">
-        <div className="relative h-full w-full rounded-[38px] bg-black overflow-hidden flex flex-col va-body text-white">
-          <div className="flex items-center justify-between px-7 pt-3 text-[13px] font-semibold">
-            <span>9:41</span>
-            <span className="h-[26px] w-[86px] rounded-full bg-black border border-white/5" />
-            <span className="h-3 w-6 rounded-[4px] border border-white/70 p-[1.5px]"><span className="block h-full w-3/4 bg-white/80 rounded-[2px]" /></span>
-          </div>
-          <div className="flex items-center justify-between px-4 pt-5 pb-3">
-            <span className="va-display text-[26px]">Shared</span>
-            <span className="grid place-items-center h-8 w-8 rounded-full bg-[#2E2E2E] text-[#575AF7] text-xl leading-none">+</span>
-          </div>
-          <div className="grid grid-cols-2 gap-2 px-3">
-            {crews.map((c) => (
-              <div key={c.t} className="relative rounded-[14px] bg-[#1C1C1C] p-2.5 flex flex-col gap-2">
-                <div className="flex items-center gap-1.5">
-                  {c.cover && <span className="h-[26px] w-[26px] rounded-[7px]" style={{ background: c.cover }} />}
-                  <Faces list={c.faces} more={c.more} />
-                </div>
-                <span className="absolute top-3 right-2.5 text-white/40"><Chevron /></span>
-                <span className="text-[13.5px] font-semibold truncate">{c.t}</span>
-                {c.nw ? (
-                  <span className="self-start rounded-full bg-[#575AF7] px-2 py-[1px] text-[10px] font-semibold">{c.nw} new</span>
-                ) : (
-                  <span className="text-[11px] text-white/50">{c.clips} clips</span>
-                )}
-              </div>
-            ))}
-          </div>
-          <div className="mt-auto mx-10 mb-5 flex items-center justify-around rounded-full bg-[#1C1C1C]/90 border border-white/5 py-2.5 text-white/45">
-            <TabIcon d="M12 7v5l3 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z" />
-            <TabIcon d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
-            <TabIcon d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9L12 3Z" />
-            <span className="text-[#575AF7]"><TabIcon d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M18 14a6 6 0 0 1 3 5" /></span>
-          </div>
-        </div>
-      </div>
-    </div>
   )
 }
 
@@ -501,13 +455,6 @@ function PlayIcon() {
   return (
     <svg width="10" height="10" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
       <path d="M7 4.5v15l13-7.5L7 4.5Z" />
-    </svg>
-  )
-}
-function TabIcon({ d }) {
-  return (
-    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d={d} />
     </svg>
   )
 }
