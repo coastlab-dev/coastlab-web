@@ -127,7 +127,7 @@ const sections = [
       { sub: '7.1 Tools you can use' },
       {
         list: [
-          <><B>Report a clip or a shared vault.</B> When you report a clip or a shared vault, Vault sends a report through our form-processing provider, Formspree, which emails it to us. The report includes the clip’s name, the clip’s identifier, the sender’s identifier, the time of the report, and the description you write. We use this to review the report. To prevent abuse, Vault lets you report a given clip only once and limits how often you can submit reports. We may review reported content and related information.</>,
+          <><B>Report a clip, a shared vault or a member.</B> When you report a clip, a shared vault or a vault member, Vault sends a report through our form-processing provider, Formspree, which emails it to us. A report includes the clip’s name or the vault’s title (or, for a member, their display name), the clip’s identifier, the Apple user record identifier of the sender, vault owner or member, a timestamp, and the description you write. We use this to review the report. To prevent abuse, Vault lets you report a given clip only once and limits how often you can submit reports. We may review reported content and related information.</>,
           <><B>Block a user.</B> Blocking a sender stops their clips from playing for you in Vault. Your block list is stored in your private iCloud so it can apply across your devices. You can unblock people in Settings. Blocking does not stop someone from messaging you in Messages. To do that, use Apple’s blocking tools.</>,
           <><B>Hide a clip.</B> Hiding a clip stops that one clip from playing for you on that device. You can unhide clips in Settings.</>,
         ],

@@ -64,7 +64,7 @@ const sections = [
       },
       { sub: 'h. Reporting content' },
       {
-        p: 'If you report a clip or a shared vault, Vault sends a report to our report‑handling provider, Formspree, which emails it to CoastLab. We review every report within 24 hours. A report includes the clip’s name, the clip’s identifier, the sender’s Apple user record identifier, a timestamp, and the description you write. This information is used solely to review reports and enforce our content and safety rules. (The reported audio itself is not transmitted with the report.)',
+        p: 'If you report a clip, a shared vault or a vault member, Vault sends a report to our report‑handling provider, Formspree, which emails it to CoastLab. We review every report within 24 hours. A report includes the clip’s name or the vault’s title (or, for a member, their display name), the clip’s identifier, the Apple user record identifier of the sender, vault owner or member, a timestamp, and the description you write. This information is used solely to review reports and enforce our content and safety rules. (The reported audio itself is not transmitted with the report.)',
       },
       { sub: 'i. Microphone' },
       {
