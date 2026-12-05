@@ -23,7 +23,8 @@ const sections = [
           <><B>Extract audio from videos</B> you choose from your photo library.</>,
           <><B>Trim, name, rename, and edit</B> clips, mark clips as favorites, search your library, and see clips you have recently sent.</>,
           <><B>Send clips in iMessage</B> through the Vault iMessage app. You can also play clips other people send you, save them to your own Vault, and send them again.</>,
-          <><B>Set a display name</B>, which is shown to the people who receive your clips.</>,
+          <><B>Create and join shared vaults</B>, group collections of clips that several people can add to (see Section 5.5).</>,
+          <><B>Set a display name</B>, which is shown to the people who receive your clips and to the members of your shared vaults.</>,
           <><B>Keep yourself safe</B> by reporting clips, blocking senders, and hiding individual clips.</>,
           <><B>Protect the App</B> with App Lock, which uses Face ID, Touch ID, or your device passcode.</>,
           <><B>Back up and sync</B> your clips, block list, and related data through your iCloud account.</>,
@@ -80,11 +81,25 @@ const sections = [
       { p: <>If you delete a clip you have sent, Vault removes it from your iCloud. Recipients’ devices may keep a cached copy for up to about 24 hours before they find out it is gone. Deleting a clip does <B>not</B> remove copies recipients have already saved to their own Vault, copies sent as file attachments, or recordings made by other means. Once you send something, you may not be able to take it back.</> },
       { sub: '5.4 Clips you receive' },
       { p: 'Clips from other people belong to them, and they are responsible for them. We do not screen clips before they are sent and do not endorse any user content. If you save a clip someone sent you, you must use it in a way that respects these Terms and the sender’s rights. If you come across something objectionable, you can report it, block the sender, or hide the clip (see Section 7).' },
+      { sub: '5.5 Shared vaults' },
+      { p: 'Vault lets you create and join shared vaults: group collections of clips that several people can contribute to. When you create a shared vault, Vault stores it in a private area of your own iCloud and shares it with the members who join through an invite link you send in iMessage. Anyone who has the invite link can join, up to a limit (currently 10 members per vault).' },
+      { p: 'Shared vaults are collaborative and read-write between members. This means:' },
+      {
+        list: [
+          'any member can add clips to the vault, up to a per-member limit (currently 5 clips per member, per vault);',
+          'any member can delete any clip in the vault, and any member can rename the vault or change its cover image;',
+          'members can see each other’s display names (or Apple Account names) and an avatar colour; and',
+          'adding a clip to a vault creates a copy in the vault. Deleting your personal clip does not remove the copy from the vault, and deleting a vault clip does not affect your personal library.',
+        ],
+      },
+      { p: <>The person who creates a vault is its <B>owner</B>. The owner can remove members, reset the invite link so old links stop working, and delete the vault, which removes it for everyone. Because iCloud sharing cannot transfer ownership, leaving a vault you own hides it from your own list but keeps it for the other members; only deleting the vault removes it for everyone. If a vault owner runs out of iCloud storage, members may be unable to add new clips.</> },
+      { p: 'You are responsible for the clips you add to a shared vault. The Community rules in Section 6 and the safety tools in Section 7, including reporting a clip or a vault and blocking users, apply to shared vaults.' },
     ],
   },
   {
     heading: 'Community rules',
     blocks: [
+      { callout: 'We have zero tolerance for objectionable content or abusive users. We review reports within 24 hours and act on valid ones by removing the content and, where needed, the user’s access.' },
       { p: 'You agree not to use Vault to record, import, send, or save any content, or to take any action, that:' },
       {
         olist: [
@@ -112,13 +127,13 @@ const sections = [
       { sub: '7.1 Tools you can use' },
       {
         list: [
-          <><B>Report a clip.</B> When you report a clip, Vault sends us the clip’s name, the clip’s identifier, the sender’s identifier, the time of the report, and the description you write. We use this to review the report. To prevent abuse, Vault lets you report a given clip only once and limits how often you can submit reports. We may review reported content and related information.</>,
+          <><B>Report a clip or a shared vault.</B> When you report a clip or a shared vault, Vault sends a report through our form-processing provider, Formspree, which emails it to us. The report includes the clip’s name, the clip’s identifier, the sender’s identifier, the time of the report, and the description you write. We use this to review the report. To prevent abuse, Vault lets you report a given clip only once and limits how often you can submit reports. We may review reported content and related information.</>,
           <><B>Block a user.</B> Blocking a sender stops their clips from playing for you in Vault. Your block list is stored in your private iCloud so it can apply across your devices. You can unblock people in Settings. Blocking does not stop someone from messaging you in Messages. To do that, use Apple’s blocking tools.</>,
           <><B>Hide a clip.</B> Hiding a clip stops that one clip from playing for you on that device. You can unhide clips in Settings.</>,
         ],
       },
       { sub: '7.2 What we may do' },
-      { p: 'We aim to review reports promptly, usually within about 24 hours, but we cannot guarantee a response time or a particular outcome. We are not obligated to monitor content. If we believe content or behavior breaks these Terms or the law, or puts anyone at risk, we may at our discretion and without notice:' },
+      { p: 'We review reports within 24 hours. We cannot guarantee a particular outcome, and we are not obligated to monitor content. If we believe content or behavior breaks these Terms or the law, or puts anyone at risk, we may at our discretion and without notice:' },
       {
         list: [
           'prevent a specific clip from playing for any Vault user;',
@@ -165,7 +180,7 @@ const sections = [
   {
     heading: 'App Lock and security',
     blocks: [
-      { p: 'App Lock asks for Face ID, Touch ID, or your device passcode when you open the Vault app. It is a convenience feature and does not guarantee that no one else can access your clips. For example, anyone who knows your device passcode can unlock it, and clips you have sent stay playable by their recipients. No method of storage or transmission is completely secure, and we cannot guarantee the security of your data.' },
+      { p: 'App Lock asks for Face ID, Touch ID, or your device passcode when you open Vault, including in Messages. It is a convenience feature and does not guarantee that no one else can access your clips. For example, anyone who knows your device passcode can unlock it, and clips you have sent stay playable by their recipients. No method of storage or transmission is completely secure, and we cannot guarantee the security of your data.' },
     ],
   },
   {
@@ -175,7 +190,7 @@ const sections = [
       {
         list: [
           <><B>Clear Vault</B>, which removes all clips from your device but keeps your iCloud backup.</>,
-          <><B>Delete All Data</B>, which permanently deletes all your clips from your device and from Vault’s area of your iCloud. This cannot be undone.</>,
+          <><B>Delete All Data</B>, which permanently deletes all your clips from your device and from Vault’s area of your iCloud, deletes the shared vaults you own for everyone, and removes you from the shared vaults you joined. This cannot be undone. It does not remove your block list, your display name, or emptied invite records, which hold no content (see our Privacy Policy).</>,
         ],
       },
       { p: 'Deleting the App from your device may not delete data stored in your iCloud. You can also manage or delete Vault’s iCloud data in your device’s iCloud settings. As explained in Section 5.3, deleting your data does not remove copies others have already saved.' },
@@ -184,15 +199,17 @@ const sections = [
   {
     heading: 'Limits, changes, and availability',
     blocks: [
-      { p: 'Vault may set limits on how it is used. For example, it may limit how many clips you can store (currently 20), how long a clip can be (currently 10 seconds), what file types it accepts, and how often you can submit reports. We may change these limits.' },
+      { p: 'Vault may set limits on how it is used. For example, it may limit how many clips you can store (currently 20, or 50 with Vault Plus), how long a clip can be (currently 10 seconds, or 20 seconds with Vault Plus), how many people can join a shared vault and how many clips each member can add (see Section 5.5), what file types it accepts, and how often you can submit reports. We may change these limits.' },
       { p: 'We may add, change, or remove features, or discontinue Vault entirely, at any time. Vault depends on Apple services and on your device, operating system, and network connection, so it may sometimes be unavailable, slow, or not work as expected. We do not guarantee that Vault will always be available or that any particular feature will remain available.' },
       { p: 'We may release updates. Some updates may be required to keep using Vault. Updates are covered by these Terms unless they come with their own terms.' },
     ],
   },
   {
-    heading: 'Paid features',
+    heading: 'Paid features (Vault Plus)',
     blocks: [
-      { p: 'Vault is currently free. If we offer paid features or subscriptions in the future, they will be sold through Apple’s App Store. Apple’s payment, renewal, cancellation, and refund policies will apply, and any additional terms will be shown before you buy. Refund requests are handled by Apple.' },
+      { p: 'Vault is free to use. Vault Plus is an optional, one-time, non-consumable in-app purchase (currently US $9.99; prices in other countries are set by the App Store) that raises your clip limits to 50 saved clips and clips up to 20 seconds long. Without Vault Plus, the limits are 20 clips and 10 seconds. Vault Plus is not a subscription and does not renew. The price is shown in the App Store before you buy.' },
+      { p: 'Vault Plus is sold and processed by Apple through the App Store, and Apple’s payment terms apply. Vault Plus is tied to your Apple Account. You can restore it on another device signed in to the same Apple Account using “Restore Purchases” in the app. Vault Plus is not shared through Family Sharing.' },
+      { p: 'Refunds are handled by Apple, not by us. You can request one through Apple (for example at reportaproblem.apple.com). If Apple refunds or revokes a Vault Plus purchase, Vault Plus features are turned off. Clips you already saved are not deleted, but you won’t be able to add more until you are back under the free limits.' },
     ],
   },
   {
@@ -309,7 +326,8 @@ export default function Terms() {
   return (
     <LegalPage
       title="Vault Terms of Service"
-      updated="November 23, 2026"
+      effective="December 4, 2026"
+      updated="December 4, 2026"
       intro={[
         <>These Terms of Service (“<B>Terms</B>”) are an agreement between you and CoastLab Development LLC (“<B>CoastLab</B>,” “<B>we</B>,” “<B>us</B>,” or “<B>our</B>”). They cover your use of the Vault mobile application, its iMessage app, its Share extension, its Siri and Shortcuts actions, and any related websites, features, and support (together, the “<B>App</B>” or “<B>Vault</B>”).</>,
         <>By downloading, opening, or using Vault, you agree to these Terms and to our <A href="/privacy">Privacy Policy</A>. If you do not agree, do not use Vault.</>,
@@ -321,7 +339,9 @@ export default function Terms() {
           'Vault lets you save short voice and audio clips and send them in iMessage. Your clips are stored on your device and in your own iCloud account. We do not run our own servers to store them.',
           'You own your clips. You are responsible for what you record, import, and send, including having the rights to any audio you take from songs, videos, or other people.',
           'When you send a clip, anyone who has the link can play it and save a copy. Deleting a clip later does not remove copies other people have already saved.',
-          'You can report clips and block people. We may remove content or restrict senders who break these Terms.',
+          'Vault is free. Vault Plus is an optional one-time purchase through Apple that raises your clip limits.',
+          'Shared vaults are group collections that members can add to and edit. Anyone with the invite link can join, and any member can add or delete clips.',
+          'We have zero tolerance for objectionable content or abusive users. You can report clips and block people, and we review reports within 24 hours.',
           'Vault is provided “as is.” Our liability is limited as far as the law allows.',
         ],
         note: 'This summary is for convenience only. The full Terms below are what apply.',

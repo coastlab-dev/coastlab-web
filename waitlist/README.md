@@ -41,13 +41,61 @@ Values are lowercased and cut to letters, digits, `.`, `_` and `-`, at most 40 c
 - Hidden honeypot field (`hp_x`, `display:none`, label "Leave this empty", so autofill can't reach it). The page drops filled-in submissions, and `Code.gs` replies
   "ok" without writing a row, so bots don't learn they were caught.
 - Server-side checks in `Code.gs`: email format, required 13+ confirmation, de-duplication,
-  and a lock so bursts can't double-write. Apps Script has no built-in spam filter or CAPTCHA.
-  If junk rows show up anyway, the next step is Cloudflare Turnstile, which needs a free account.
+  a size cap (requests over 2 KB are rejected), and a lock so bursts can't double-write.
+- New and repeat sign-ups get the same reply (`{ ok: true, already: false }`), so nobody can use
+  the form to find out whether an email is on the list.
+- Apps Script has no built-in spam filter or CAPTCHA. **Cloudflare Turnstile is the follow-up**
+  once coastlab-web PR #4 merges, because it needs a widget in `Waitlist.jsx`. It needs a free
+  Cloudflare account.
+
+## Confirmation email limits
+
+The confirmation email is the part someone could abuse (typing other people's addresses to
+send them mail from your Google account, or burning your Gmail quota). `Code.gs` caps it.
+Every sign-up is still saved to the Sheet; past a cap only the email is skipped.
+
+| Limit | Value | Constant in `Code.gs` |
+|---|---|---|
+| Emails per rolling hour, all sign-ups | 20 | `MAIL_PER_HOUR` |
+| Emails per rolling 24 hours, all sign-ups | 80 | `MAIL_PER_DAY` |
+| New sign-ups from one email domain in an hour before that domain's emails stop | 10 | `DOMAIN_PER_HOUR` |
+
+- Big webmail domains (gmail.com, icloud.com, outlook.com, yahoo.com and the others in
+  `COMMON_DOMAINS`) skip the per-domain rule, because real fans sign up from them in bulk.
+  The hourly and daily totals still cover them.
+- The send log lives in **Project Settings → Script Properties** as `confirmSends` (a list of
+  send times from the last 24 hours). Per-domain counts live in the script cache and expire
+  after an hour. To reset the caps, delete the `confirmSends` property.
+- Gmail's own limit (about 100 a day on a free account) still applies under these caps.
+- If the caps trip during a real launch spike, people still join; they just don't get the
+  email. Raise the numbers and redeploy if that happens.
 
 ## Notes
 
-- Repeat sign-ups don't create duplicate rows. The visitor sees "you're already in".
-- If you edit `Code.gs` later, use **Deploy → Manage deployments → Edit → New version** so the URL stays the same.
-- New sign-ups get one plain "you're on the list" email from your Google account (sender name "Vault", replies go to contact@coastlab.dev). Repeat sign-ups, honeypot hits and reserved test domains (example.com, .test and so on) get no email. A free Gmail account can send about 100 of these a day. Past that, sign-ups still save and the email is skipped.
+- Repeat sign-ups don't create duplicate rows or send a second email. The visitor sees the same "you're in" message as a new sign-up.
+- New sign-ups get one plain "you're on the list" email from your Google account (sender name "Vault", replies go to support@coastlab.dev), within the limits above. Repeat sign-ups, honeypot hits and reserved test domains (example.com, .test and so on) get no email.
 - The Sheet holds personal data (emails). Keep it private, and delete the list once you've sent the launch email or no longer need it, as the Privacy Policy says.
 - Google Sheets has no "send email to everyone" button. For the launch email, export the Email column to a CSV and import it into your email tool, or use a mail-merge add-on.
+
+## Changing Code.gs (redeploy)
+
+Editing `Code.gs` in this repo changes nothing live. The live waitlist runs whatever version is
+deployed in Apps Script. Only redeploy with Matt's OK.
+
+1. Open the waitlist Sheet → **Extensions → Apps Script**. Before pasting, copy the current
+   code into a note so you can roll back, and note the current version number under
+   **Deploy → Manage deployments**.
+2. Replace the code with the new `Code.gs` from this folder. Save.
+3. If the new code uses a new Google service (this version adds Script Properties and the
+   script cache), approve it first: pick **doGet** in the function menu and click **Run**.
+   Approve the permissions prompt if one appears.
+4. **Deploy → Manage deployments** → select the existing web app deployment → **Edit**
+   (pencil) → Version: **New version** → **Deploy**. Don't use "New deployment": that makes a
+   new `/exec` URL and the site would keep posting to the old one.
+5. Test: open the `/exec` URL in a browser and check you see
+   `{"ok":true,"service":"vault-waitlist"}`. Then sign up on the live page with your own email
+   and check that the row appears and the confirmation email arrives (replies go to
+   support@coastlab.dev). Sign up again with the same email: same "you're in" message, no new
+   row, no second email.
+6. If anything fails: **Deploy → Manage deployments → Edit** → pick the previous version →
+   **Deploy**. The URL stays the same, so the site needs no change.
