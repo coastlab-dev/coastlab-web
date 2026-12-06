@@ -5,9 +5,10 @@ import react from '@vitejs/plugin-react'
 
 // Client-side routes from src/App.jsx. Keep this list in sync when adding pages.
 // Nested routes (vault/waitlist) become dist/vault/waitlist.html. 'vault/index'
-// makes /vault/ (trailing slash) load too, since a vault/ folder now exists.
+// and 'vault/waitlist/index' make /vault/ and /vault/waitlist/ (trailing slash)
+// load too: GitHub Pages serves a slash URL only from <folder>/index.html.
 // 'waitlist' is the old address; the app redirects it to /vault/waitlist.
-const routes = ['vault', 'vault/index', 'vault/waitlist', 'support', 'privacy', 'terms', 'waitlist']
+const routes = ['vault', 'vault/index', 'vault/waitlist', 'vault/waitlist/index', 'support', 'privacy', 'terms', 'waitlist']
 
 // Per-route <head> overrides, so links shared in iMessage / TikTok / Instagram
 // preview with the right title, text and image. Crawlers don't run JS, so the
@@ -28,6 +29,7 @@ const routeMeta = {
   vault: vaultMeta,
   'vault/index': vaultMeta,
   'vault/waitlist': waitlistMeta,
+  'vault/waitlist/index': waitlistMeta,
   waitlist: waitlistMeta,
 }
 
