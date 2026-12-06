@@ -57,25 +57,15 @@ export default function Home() {
           <h2 className="reveal va-display text-3xl md:text-5xl mb-10">What we're building.</h2>
           <div className="grid gap-6 md:grid-cols-2">
             <div className="reveal relative">
-              {/* One soft glow behind the Vault card, in .va-glow's pink and indigo.
-                  closest-side fades it out inside its box (no hard edges); the section clips it. */}
-              <div
-                className="pointer-events-none absolute -inset-x-12 -inset-y-20"
-                style={{
-                  background:
-                    'radial-gradient(closest-side at 72% 40%, rgba(255, 45, 120, 0.22), transparent), radial-gradient(closest-side at 30% 35%, rgba(88, 86, 214, 0.28), transparent)',
-                }}
-                aria-hidden="true"
-              />
               <Link
                 to="/vault"
                 className="va-card relative z-10 flex h-full flex-col overflow-hidden p-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <div
-                  className="pointer-events-none absolute -right-20 -top-20 h-64 w-64"
+                  className="pointer-events-none absolute -right-12 -top-12 h-[260px] w-[260px]"
                   style={{
                     background:
-                      'radial-gradient(closest-side, rgba(255, 45, 120, 0.30), rgba(88, 86, 214, 0.18) 55%, transparent)',
+                      'radial-gradient(closest-side, rgba(255, 45, 120, 0.30), rgba(87, 90, 247, 0.18) 55%, transparent)',
                   }}
                   aria-hidden="true"
                 />
