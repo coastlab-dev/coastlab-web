@@ -14,8 +14,10 @@ export function Lockup({ height = 32, className = '' }) {
       alt="Coastlab"
       width={Math.round(height * RATIO)}
       height={height}
-      className={`block w-auto ${className}`}
-      style={{ height }}
+      className={`block w-auto max-w-none ${className}`}
+      // The mark starts 7.5 units into the 48-unit viewBox; pull it back so its
+      // left edge lines up with the content edge.
+      style={{ height, marginLeft: -(7.5 / 48) * height }}
     />
   )
 }
