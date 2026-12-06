@@ -18,7 +18,15 @@ const waitlistMeta = {
   image: 'https://coastlab.dev/brand/vault/og-waitlist.png',
   url: 'https://coastlab.dev/vault/waitlist',
 }
+// /vault: title and description only (no og:image yet), matching Vault.jsx.
+const vaultMeta = {
+  title: 'Vault: save and send the sounds your group chat quotes',
+  description: 'Save the clips your friends can’t stop quoting and send them back in one tap, without leaving iMessage. No account, just your iCloud.',
+  url: 'https://coastlab.dev/vault',
+}
 const routeMeta = {
+  vault: vaultMeta,
+  'vault/index': vaultMeta,
   'vault/waitlist': waitlistMeta,
   waitlist: waitlistMeta,
 }
@@ -29,12 +37,12 @@ function withMeta(html, m) {
     `<meta property="og:type" content="website" />`,
     `<meta property="og:title" content="${esc(m.title)}" />`,
     `<meta property="og:description" content="${esc(m.description)}" />`,
-    `<meta property="og:image" content="${esc(m.image)}" />`,
+    m.image && `<meta property="og:image" content="${esc(m.image)}" />`,
     `<meta property="og:url" content="${esc(m.url)}" />`,
-    `<meta name="twitter:card" content="summary_large_image" />`,
+    m.image && `<meta name="twitter:card" content="summary_large_image" />`,
     `<link rel="canonical" href="${esc(m.url)}" />`,
     `<meta name="theme-color" content="#050507" />`,
-  ].join('\n    ')
+  ].filter(Boolean).join('\n    ')
   return html
     .replace(/<title>.*?<\/title>/, `<title>${esc(m.title)}</title>`)
     .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${esc(m.description)}" />`)
