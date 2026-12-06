@@ -12,10 +12,25 @@ const links = [
   { label: 'Contact', to: '/#contact' },
 ]
 
+// /vault and everything under it (/vault/waitlist) carry the Vault logo.
+export function isVaultPath(pathname) {
+  return pathname === '/vault' || pathname.startsWith('/vault/')
+}
+
+function VaultLogo() {
+  return (
+    <Link to="/vault" aria-label="Vault" className="inline-flex items-center gap-2">
+      <img src="/brand/vault/vault-mark.png" alt="" width={31} height={26} className="block w-auto" style={{ height: 26 }} />
+      <img src="/brand/vault/vault-wordmark-white.png" alt="Vault" width={65} height={20} className="block w-auto" style={{ height: 20 }} />
+    </Link>
+  )
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const { pathname } = useLocation()
+  const isVault = isVaultPath(pathname)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -33,7 +48,7 @@ export default function Navbar() {
       }`}
     >
       <nav className="mx-auto max-w-content px-6 h-16 flex items-center justify-between">
-        <Wordmark />
+        {isVault ? <VaultLogo /> : <Wordmark />}
 
         <div className="hidden md:flex items-center gap-8 text-sm tracking-widest uppercase text-white/70">
           {links.map((l) => (

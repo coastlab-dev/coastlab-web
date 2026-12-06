@@ -40,10 +40,6 @@ function Hero() {
     <section className="va-glow relative overflow-hidden">
       <div className="mx-auto max-w-content px-6 pt-14 pb-20 md:pt-24 md:pb-28 grid md:grid-cols-[1.05fr_.95fr] gap-14 items-center">
         <div>
-          <div className="reveal flex items-center gap-3">
-            <img src="/brand/vault/vault-mark.png" alt="" className="h-9 w-auto" />
-            <img src="/brand/vault/vault-wordmark-white.png" alt="Vault" className="h-7 w-auto" />
-          </div>
           <p className="reveal va-body mt-6 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-sm text-white/75">
             <span className="h-1.5 w-1.5 rounded-full bg-[#575AF7]" aria-hidden="true" />
             iMessage app &middot; coming soon to iPhone
