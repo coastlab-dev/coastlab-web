@@ -62,10 +62,11 @@ export default function Home() {
                 className="va-card relative z-10 flex h-full flex-col overflow-hidden p-8 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               >
                 <div
-                  className="pointer-events-none absolute -right-12 -top-12 h-[260px] w-[260px]"
+                  className="pointer-events-none absolute -right-28 -top-28 h-[320px] w-[320px]"
                   style={{
                     background:
-                      'radial-gradient(closest-side, rgba(255, 45, 120, 0.30), rgba(87, 90, 247, 0.18) 55%, transparent)',
+                      'radial-gradient(closest-side, rgba(255, 45, 120, 0.18), rgba(87, 90, 247, 0.14) 60%, transparent)',
+                    filter: 'blur(24px)',
                   }}
                   aria-hidden="true"
                 />
