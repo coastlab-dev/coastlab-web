@@ -3,13 +3,10 @@ import { Link, useLocation } from 'react-router-dom'
 import Wordmark from './Wordmark'
 
 const links = [
+  { label: 'Home', to: '/' },
   { label: 'About', to: '/#about' },
   { label: 'Projects', to: '/#projects' },
-  { label: 'Vault', to: '/vault' },
-  { label: 'Support', to: '/support' },
-  { label: 'Privacy', to: '/privacy' },
-  { label: 'Terms', to: '/terms' },
-  { label: 'Contact', to: '/#contact' },
+  { label: 'Contact Us', to: '/#contact' },
 ]
 
 // /vault and everything under it (/vault/waitlist) carry the Vault logo.
@@ -73,7 +70,7 @@ export default function Navbar() {
         <div className="md:hidden bg-ink/95 backdrop-blur-md border-b border-line">
           <div className="mx-auto max-w-content px-6 py-4 flex flex-col gap-1 text-sm tracking-widest uppercase text-white/75">
             {links.map((l) => (
-              <NavItem key={l.to} {...l} mobile />
+              <NavItem key={l.to} {...l} mobile onNavigate={() => setOpen(false)} />
             ))}
           </div>
         </div>
@@ -82,18 +79,26 @@ export default function Navbar() {
   )
 }
 
-function NavItem({ label, to, mobile }) {
+function NavItem({ label, to, mobile, onNavigate }) {
+  const { pathname } = useLocation()
   const isHash = to.includes('#')
   const cls = `transition-colors hover:accent-text ${mobile ? 'py-2.5' : ''}`
-  if (isHash) {
+  // On the home page, a plain anchor lets the browser scroll and move keyboard
+  // focus to the section. From other pages, Link navigates without a reload.
+  if (isHash && pathname === '/') {
     return (
-      <a href={to} className={cls}>
+      <a href={to} className={cls} onClick={onNavigate}>
         {label}
       </a>
     )
   }
+  const onClick = () => {
+    onNavigate?.()
+    // Already on this page: the URL may not change, so Layout won't scroll up.
+    if (pathname === to) window.scrollTo({ top: 0 })
+  }
   return (
-    <Link to={to} className={cls}>
+    <Link to={to} className={cls} onClick={onClick}>
       {label}
     </Link>
   )
