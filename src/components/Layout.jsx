@@ -21,6 +21,13 @@ function landOn(el) {
     cancelAnimationFrame(frame)
     root.style.overflowAnchor = ''
   }
+  // WebKit can run this before the site's stylesheet loads, when the page is too
+  // short to scroll. It then does its own hash scroll, so wait and jump after that.
+  const begin = () => {
+    const styled = getComputedStyle(document.querySelector('header')).position === 'fixed'
+    if (styled) jump()
+    frame = requestAnimationFrame(styled ? check : begin)
+  }
   const check = (now) => {
     start ??= now // first visible frame, so a background tab still gets its time
     const changed = layout() !== lastLayout
@@ -35,9 +42,13 @@ function landOn(el) {
 
   // The browser's own scroll anchoring would look like the visitor scrolling.
   root.style.overflowAnchor = 'none'
-  jump()
-  frame = requestAnimationFrame(check)
+  begin()
   return stop
+}
+
+// Smooth scrolling starts with the first link click, never during load (see index.css).
+function enableSmoothScroll(e) {
+  if (e.target.closest('a')) document.documentElement.classList.add('smooth-scroll')
 }
 
 // theme: 'theme-main' (blue) or 'theme-vault' (red). Kept per-page so themes never bleed.
@@ -53,7 +64,7 @@ export default function Layout({ theme = 'theme-main', children }) {
       const el = document.querySelector(hash)
       if (el) {
         if (arriving) return landOn(el)
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        el.scrollIntoView({ block: 'start' })
         return
       }
     }
@@ -61,7 +72,7 @@ export default function Layout({ theme = 'theme-main', children }) {
   }, [pathname, hash])
 
   return (
-    <div className={`${theme} min-h-screen flex flex-col`}>
+    <div className={`${theme} min-h-screen flex flex-col`} onClickCapture={enableSmoothScroll}>
       <Navbar />
       <main className="flex-1 pt-16">{children}</main>
       <Footer />
