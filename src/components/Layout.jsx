@@ -1,30 +1,60 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
 
+const SETTLE_MS = 10000
+
+// Jump to el, then keep it in place while web fonts swap in and resize the page.
+// Stops for good as soon as the visitor scrolls. Returns a cleanup function.
+function landOn(el) {
+  const root = document.documentElement
+  const layout = () => `${el.offsetTop},${root.scrollHeight}`
+  let y, lastLayout, start, frame
+
+  const jump = () => {
+    el.scrollIntoView({ behavior: 'instant', block: 'start' })
+    y = window.scrollY
+    lastLayout = layout()
+  }
+  const stop = () => {
+    cancelAnimationFrame(frame)
+    root.style.overflowAnchor = ''
+  }
+  const check = (now) => {
+    start ??= now // first visible frame, so a background tab still gets its time
+    const changed = layout() !== lastLayout
+    // A shorter page pulls the scroll position up without the visitor doing it.
+    const clamped =
+      changed && window.scrollY < y && window.scrollY >= root.scrollHeight - root.clientHeight - 1
+    if (Math.abs(window.scrollY - y) > 1 && !clamped) return stop()
+    if (changed) jump()
+    if (now - start > SETTLE_MS) return stop()
+    frame = requestAnimationFrame(check)
+  }
+
+  // The browser's own scroll anchoring would look like the visitor scrolling.
+  root.style.overflowAnchor = 'none'
+  jump()
+  frame = requestAnimationFrame(check)
+  return stop
+}
+
 // theme: 'theme-main' (blue) or 'theme-vault' (red). Kept per-page so themes never bleed.
 export default function Layout({ theme = 'theme-main', children }) {
   const { pathname, hash } = useLocation()
+  const mounted = useRef(false)
 
   // Scroll to top on route change, or to the hash target when present.
   useEffect(() => {
+    const arriving = !mounted.current
+    mounted.current = true
     if (hash) {
       const el = document.querySelector(hash)
       if (el) {
+        if (arriving) return landOn(el)
         el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-        // On a direct load, web fonts swap in and resize the sections above, so
-        // scroll again once they load, unless the visitor has started scrolling.
-        if (document.fonts?.status !== 'loading') return
-        const done = new AbortController()
-        for (const type of ['wheel', 'touchstart', 'keydown']) {
-          window.addEventListener(type, () => done.abort(), { signal: done.signal, passive: true })
-        }
-        document.fonts.ready.then(() => {
-          if (!done.signal.aborted) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
-          done.abort()
-        })
-        return () => done.abort()
+        return
       }
     }
     window.scrollTo({ top: 0 })
