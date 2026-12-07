@@ -269,7 +269,7 @@ export default function Privacy() {
     <LegalPage
       title="Vault — Privacy Policy"
       effective="December 4, 2026"
-      updated="December 4, 2026"
+      updated="December 6, 2026"
       intro={[
         `Vault (“Vault,” “we,” “us,” or “our”) is a voice‑clip app developed by ${COMPANY_LEGAL} that lets you record, import, organize, and share short audio clips, including through an iMessage extension. This Privacy Policy explains what information Vault handles, how it is used, and the choices you have.`,
         'We designed Vault to keep your data on your own device and in your own private iCloud account wherever possible. Vault does not have its own user accounts, does not sell your data, and does not use your data for advertising.',
