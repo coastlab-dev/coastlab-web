@@ -21,6 +21,11 @@ const TITLE = 'Someone sent you a Vault clip'
 const DESCRIPTION =
   'Vault is an iMessage app for saving the clips your group chat keeps quoting and sending them back in one tap.'
 
+// The site defaults from index.html, restored when leaving /clip.
+const DEFAULT_TITLE = 'CoastLab Development'
+const DEFAULT_DESCRIPTION =
+  'CoastLab Development — building tools to enhance the everyday functions of how we use technology. Makers of Vault.'
+
 export default function Clip() {
   usePageMeta()
   return (
@@ -45,8 +50,7 @@ function usePageMeta() {
     const desc = document.querySelector('meta[name="description"]')
     const prevDesc = desc?.getAttribute('content')
     let robots = document.querySelector('meta[name="robots"]')
-    const addedRobots = !robots
-    if (addedRobots) {
+    if (!robots) {
       robots = document.createElement('meta')
       robots.setAttribute('name', 'robots')
       robots.setAttribute('content', 'noindex')
@@ -55,9 +59,12 @@ function usePageMeta() {
     document.title = TITLE
     desc?.setAttribute('content', DESCRIPTION)
     return () => {
-      document.title = prevTitle
-      if (desc && prevDesc != null) desc.setAttribute('content', prevDesc)
-      if (addedRobots) robots.remove()
+      // On a direct load, clip.html already carries the clip title, description and noindex, so the
+      // saved values are the clip ones. Put the site defaults back instead, and always drop noindex,
+      // so the next page (reached by a client-side link) isn't left with them.
+      document.title = prevTitle === TITLE ? DEFAULT_TITLE : prevTitle
+      if (desc) desc.setAttribute('content', prevDesc == null || prevDesc === DESCRIPTION ? DEFAULT_DESCRIPTION : prevDesc)
+      robots.remove()
     }
   }, [])
 }

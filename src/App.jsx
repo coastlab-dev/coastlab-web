@@ -8,11 +8,16 @@ import NotFound from './pages/NotFound'
 import Waitlist from './pages/Waitlist'
 import Clip from './pages/Clip'
 
+// /clip, /clip/…, /clip.html, any case. Not /clipboard or /clips.
+const CLIP_PATH = /^\/clip(\/.*|\.html)?$/i
+
 export default function App() {
   const { pathname } = useLocation()
   // Vault's clip-bubble fallback renders outside these Routes: Clip overrides the location its
   // Layout sees (see Clip.jsx), and react-router only allows that when no parent route matched.
-  if (pathname === '/clip' || pathname === '/clip/') return <Clip />
+  // Every /clip path (/clip/, /clip.html, /clip/index.html, /clip/x, /Clip) must land here, never
+  // on a page whose Layout would run querySelector on the clip fragment.
+  if (CLIP_PATH.test(pathname)) return <Clip />
 
   return (
     <Routes>
