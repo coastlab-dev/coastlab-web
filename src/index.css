@@ -6,8 +6,10 @@
   color-scheme: dark;
 }
 
-html {
-  scroll-behavior: smooth;
+/* Layout adds this class on the first link click. Before that, WebKit would animate
+   its own scroll to the URL's hash while the page loads. */
+@media (prefers-reduced-motion: no-preference) {
+  html.smooth-scroll { scroll-behavior: smooth; }
 }
 
 body {
