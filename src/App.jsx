@@ -6,8 +6,14 @@ import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import NotFound from './pages/NotFound'
 import Waitlist from './pages/Waitlist'
+import Clip from './pages/Clip'
 
 export default function App() {
+  const { pathname } = useLocation()
+  // Vault's clip-bubble fallback renders outside these Routes: Clip overrides the location its
+  // Layout sees (see Clip.jsx), and react-router only allows that when no parent route matched.
+  if (pathname === '/clip' || pathname === '/clip/') return <Clip />
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />

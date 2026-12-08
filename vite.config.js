@@ -8,7 +8,8 @@ import react from '@vitejs/plugin-react'
 // and 'vault/waitlist/index' make /vault/ and /vault/waitlist/ (trailing slash)
 // load too: GitHub Pages serves a slash URL only from <folder>/index.html.
 // 'waitlist' is the old address; the app redirects it to /vault/waitlist.
-const routes = ['vault', 'vault/index', 'vault/waitlist', 'vault/waitlist/index', 'support', 'privacy', 'terms', 'waitlist']
+// 'clip' and 'clip/index' are where Vault's iMessage clip bubbles land (/clip#share=…).
+const routes = ['vault', 'vault/index', 'vault/waitlist', 'vault/waitlist/index', 'support', 'privacy', 'terms', 'waitlist', 'clip', 'clip/index']
 
 // Per-route <head> overrides, so links shared in iMessage / TikTok / Instagram
 // preview with the right title, text and image. Crawlers don't run JS, so the
@@ -25,12 +26,22 @@ const vaultMeta = {
   description: 'Save the clips your friends can’t stop quoting and send them back in one tap, without leaving iMessage. No account, just your iCloud.',
   url: 'https://coastlab.dev/vault',
 }
+// /clip: Vault's clip-bubble fallback, kept out of search results. The clip's details are in
+// the # fragment, which the server never sees, so these tags are the same for every clip.
+const clipMeta = {
+  title: 'Someone sent you a Vault clip',
+  description: 'Vault is an iMessage app for saving the clips your group chat keeps quoting and sending them back in one tap.',
+  url: 'https://coastlab.dev/clip',
+  noindex: true,
+}
 const routeMeta = {
   vault: vaultMeta,
   'vault/index': vaultMeta,
   'vault/waitlist': waitlistMeta,
   'vault/waitlist/index': waitlistMeta,
   waitlist: waitlistMeta,
+  clip: clipMeta,
+  'clip/index': clipMeta,
 }
 
 function withMeta(html, m) {
@@ -44,6 +55,7 @@ function withMeta(html, m) {
     m.image && `<meta name="twitter:card" content="summary_large_image" />`,
     `<link rel="canonical" href="${esc(m.url)}" />`,
     `<meta name="theme-color" content="#050507" />`,
+    m.noindex && `<meta name="robots" content="noindex" />`,
   ].filter(Boolean).join('\n    ')
   return html
     .replace(/<title>.*?<\/title>/, `<title>${esc(m.title)}</title>`)
