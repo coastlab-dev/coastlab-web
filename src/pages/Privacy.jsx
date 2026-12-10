@@ -85,7 +85,7 @@ const sections = [
       {
         list: [
           <><strong className="text-white/85">Read‑write membership:</strong> shared‑vault content is read‑write between members. Any member can add clips, and any member can delete any clip in that vault, rename the vault, or change its cover image.</>,
-          <><strong className="text-white/85">Visible display names:</strong> members of a shared vault can see each other’s display names (or, if no display name is set, the name associated with your Apple Account) and an avatar colour.</>,
+          <><strong className="text-white/85">Visible display names:</strong> members of a shared vault can see each other’s display names (or, if no display name is set, the name associated with your Apple Account) and the picture color you choose (or a default color).</>,
           <><strong className="text-white/85">Offline caching beyond 24 hours:</strong> unlike single clips you receive in a chat, clips in shared vaults are cached on your device beyond 24 hours so the vault stays available offline. This cached copy is removed when you leave or delete the vault, clear Vault’s data, or remove the app.</>,
           <><strong className="text-white/85">Invite links:</strong> when you invite people to a shared vault, Vault stores a small invite record in Vault’s public iCloud database. It contains a random code, the one‑time links used to join, the date it was made, and Apple’s identifier for the vault’s owner. It contains no clips, titles or names. When you reset the link, remove someone or delete the vault, the record is emptied and kept, so that an old link can never be reused. Our ban list (identifiers of banned clips or senders) is also kept in the public database.</>,
         ],
@@ -269,7 +269,7 @@ export default function Privacy() {
     <LegalPage
       title="Vault — Privacy Policy"
       effective="December 4, 2026"
-      updated="December 4, 2026"
+      updated="December 6, 2026"
       intro={[
         `Vault (“Vault,” “we,” “us,” or “our”) is a voice‑clip app developed by ${COMPANY_LEGAL} that lets you record, import, organize, and share short audio clips, including through an iMessage extension. This Privacy Policy explains what information Vault handles, how it is used, and the choices you have.`,
         'We designed Vault to keep your data on your own device and in your own private iCloud account wherever possible. Vault does not have its own user accounts, does not sell your data, and does not use your data for advertising.',
