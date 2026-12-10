@@ -63,7 +63,7 @@ function Blocks({ blocks }) {
 
 // Renders a structured legal document. Sections are numbered automatically and
 // get anchors (#section-1, #section-2, …) so the copy can cross-reference them.
-export default function LegalPage({ title, updated, intro = [], summary, toc = false, sections, footer }) {
+export default function LegalPage({ title, effective, updated, intro = [], summary, toc = false, sections, footer }) {
   useReveal()
   return (
     <Layout theme="theme-main">
@@ -71,7 +71,9 @@ export default function LegalPage({ title, updated, intro = [], summary, toc = f
         <div className="mx-auto max-w-3xl px-6 pt-20 pb-8 md:pt-28">
           <p className="reveal text-sm tracking-[0.3em] uppercase text-white/45 mb-4">Legal</p>
           <h1 className="reveal text-4xl md:text-6xl font-light">{title}</h1>
-          <p className="reveal mt-4 text-sm text-white/40">Last updated: {updated}</p>
+          <p className="reveal mt-4 text-sm text-white/40">
+            {effective && <>Effective: {effective} · </>}Last updated: {updated}
+          </p>
           {intro.map((node, i) => (
             <p key={i} className={`reveal mt-4 ${text}`}>{node}</p>
           ))}
