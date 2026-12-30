@@ -61,7 +61,8 @@ export default function Layout({ theme = 'theme-main', children }) {
     const arriving = !mounted.current
     mounted.current = true
     if (hash) {
-      const el = document.querySelector(hash)
+      // Not querySelector: it throws on a fragment like /join's #t=…&z=…, which blanks the page.
+      const el = document.getElementById(hash.slice(1))
       if (el) {
         if (arriving) return landOn(el)
         el.scrollIntoView({ block: 'start' })

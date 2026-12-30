@@ -9,9 +9,9 @@ const links = [
   { label: 'Contact Us', to: '/#contact' },
 ]
 
-// /vault and everything under it (/vault/waitlist) carry the Vault logo.
+// /vault and everything under it (/vault/waitlist), and /join, carry the Vault logo.
 export function isVaultPath(pathname) {
-  return pathname === '/vault' || pathname.startsWith('/vault/')
+  return pathname === '/vault' || pathname.startsWith('/vault/') || /^\/join\/?$/i.test(pathname)
 }
 
 function VaultLogo() {

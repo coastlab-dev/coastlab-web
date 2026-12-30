@@ -8,9 +8,10 @@ import { CLIP_TARGET, CLIP_PATH } from './src/clipRedirect.js'
 // Nested routes (vault/waitlist) become dist/vault/waitlist.html. 'vault/index'
 // and 'vault/waitlist/index' make /vault/ and /vault/waitlist/ (trailing slash)
 // load too: GitHub Pages serves a slash URL only from <folder>/index.html.
+// 'join' and 'join/index' do the same for shared vault invites (/join#t=…&z=…).
 // 'waitlist' is the old address; the app redirects it to /vault/waitlist.
 // /clip is not here: clipRedirect() below writes its own small redirect files.
-const routes = ['vault', 'vault/index', 'vault/waitlist', 'vault/waitlist/index', 'support', 'privacy', 'terms', 'waitlist']
+const routes = ['vault', 'vault/index', 'vault/waitlist', 'vault/waitlist/index', 'support', 'privacy', 'terms', 'waitlist', 'join', 'join/index']
 
 // Per-route <head> overrides, so links shared in iMessage / TikTok / Instagram
 // preview with the right title, text and image. Crawlers don't run JS, so the
@@ -27,12 +28,21 @@ const vaultMeta = {
   description: 'Save the clips your friends can’t stop quoting and send them back in one tap, without leaving iMessage. No account, just your iCloud.',
   url: 'https://coastlab.dev/vault',
 }
+// /join: a private invite, so search engines must not list it.
+const joinMeta = {
+  title: 'You’re invited to a shared vault',
+  description: 'Vault is an iMessage app for saving the clips your group chat keeps quoting and sending them back in one tap.',
+  url: 'https://coastlab.dev/join',
+  noindex: true,
+}
 const routeMeta = {
   vault: vaultMeta,
   'vault/index': vaultMeta,
   'vault/waitlist': waitlistMeta,
   'vault/waitlist/index': waitlistMeta,
   waitlist: waitlistMeta,
+  join: joinMeta,
+  'join/index': joinMeta,
 }
 
 function withMeta(html, m) {
@@ -45,6 +55,7 @@ function withMeta(html, m) {
     `<meta property="og:url" content="${esc(m.url)}" />`,
     m.image && `<meta name="twitter:card" content="summary_large_image" />`,
     `<link rel="canonical" href="${esc(m.url)}" />`,
+    m.noindex && `<meta name="robots" content="noindex" />`,
     `<meta name="theme-color" content="#050507" />`,
   ].filter(Boolean).join('\n    ')
   return html
