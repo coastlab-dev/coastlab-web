@@ -83,7 +83,7 @@ const sections = [
       },
       { sub: 'l. Shared Vaults' },
       {
-        p: 'Vault lets you create and join shared vaults: group collections of clips shared with other people through an iCloud share link you send in iMessage. When you create a shared vault, it is stored in your private iCloud database and shared with the members who join. Please note:',
+        p: 'Vault lets you create and join shared vaults: group collections of clips shared with other people through an iCloud share link you send in iMessage or copy and share. When you create a shared vault, it is stored in your private iCloud database and shared with the members who join. Please note:',
       },
       {
         list: [
