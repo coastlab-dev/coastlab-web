@@ -6,8 +6,16 @@ import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import NotFound from './pages/NotFound'
 import Waitlist from './pages/Waitlist'
+import Clip from './pages/Clip'
+import { CLIP_PATH } from './clipRedirect'
 
 export default function App() {
+  const { pathname } = useLocation()
+  // Vault's clip bubbles (/clip#<clip details>) redirect to a fixed target (src/clipRedirect.js).
+  // Every /clip path (/clip/, /clip.html, /clip.html/, /clip/x, /Clip) must land here, before
+  // <Routes>, never on a page whose Layout would run querySelector on the clip fragment.
+  if (CLIP_PATH.test(pathname)) return <Clip />
+
   return (
     <Routes>
       <Route path="/" element={<Home />} />
