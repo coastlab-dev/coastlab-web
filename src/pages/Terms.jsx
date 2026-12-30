@@ -82,7 +82,7 @@ const sections = [
       { sub: '5.4 Clips you receive' },
       { p: 'Clips from other people belong to them, and they are responsible for them. We do not screen clips before they are sent and do not endorse any user content. If you save a clip someone sent you, you must use it in a way that respects these Terms and the sender’s rights. If you come across something objectionable, you can report it, block the sender, or hide the clip (see Section 7).' },
       { sub: '5.5 Shared vaults' },
-      { p: 'Vault lets you create and join shared vaults: group collections of clips that several people can contribute to. When you create a shared vault, Vault stores it in a private area of your own iCloud and shares it with the members who join through an invite link you send in iMessage. Anyone who has the invite link can join, up to a limit (currently 10 members per vault).' },
+      { p: 'Vault lets you create and join shared vaults: group collections of clips that several people can contribute to. When you create a shared vault, Vault stores it in a private area of your own iCloud and shares it with the members who join through an invite link you send in iMessage. Anyone who has the invite link can join, up to a limit (currently 10 members per vault). Anyone with an invite link can see the vault’s name, cover and number of members. They can join until it’s full or the owner resets the link.' },
       { p: 'Shared vaults are collaborative and read-write between members. This means:' },
       {
         list: [
@@ -92,6 +92,7 @@ const sections = [
           'adding a clip to a vault creates a copy in the vault. Deleting your personal clip does not remove the copy from the vault, and deleting a vault clip does not affect your personal library.',
         ],
       },
+      { p: 'Any member can send or save a clip from a shared vault. This makes a copy in their own Vault, shown as sent by them and originally by its author, and people who receive it can see the author’s name and account identifier. Deleting the vault clip doesn’t remove copies. Only send clips you have the right to share.' },
       { p: <>The person who creates a vault is its <B>owner</B>. The owner can remove members, reset the invite link so old links stop working, and delete the vault, which removes it for everyone. Because iCloud sharing cannot transfer ownership, leaving a vault you own hides it from your own list but keeps it for the other members; only deleting the vault removes it for everyone. If a vault owner runs out of iCloud storage, members may be unable to add new clips.</> },
       { p: 'You are responsible for the clips you add to a shared vault. The Community rules in Section 6 and the safety tools in Section 7, including reporting a clip or a vault and blocking users, apply to shared vaults.' },
     ],

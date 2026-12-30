@@ -43,6 +43,9 @@ const sections = [
       {
         p: 'Recipients can play clips you send them. Received clips are cached temporarily on the recipient’s device (for up to 24 hours) so they load quickly, and are then re‑checked against iCloud.',
       },
+      {
+        p: 'You can share a clip outside Vault as a sound file. Vault can’t delete or block a file once it’s shared.',
+      },
       { sub: 'd. Display name' },
       {
         p: 'If you set a display name in Settings, it is stored locally on your device (in Vault’s shared app storage) and is included in each clip you send, where it is shown to recipients as the sender’s name. If you leave it blank, recipients see the name associated with your Apple Account instead, as described above. You can change or clear your display name at any time.',
@@ -64,7 +67,7 @@ const sections = [
       },
       { sub: 'h. Reporting content' },
       {
-        p: 'If you report a clip, a shared vault or a vault member, Vault sends a report to our report‑handling provider, Formspree, which emails it to CoastLab. We review every report within 24 hours. A report includes the clip’s name or the vault’s title (or, for a member, their display name), the clip’s identifier, the Apple user record identifier of the sender, vault owner or member, a timestamp, the type of report (clip, shared-vault clip, vault or member), the reason you choose, the shared vault’s identifier for vault reports, and the description you write. This information is used solely to review reports and enforce our content and safety rules. (The reported audio itself is not transmitted with the report.)',
+        p: 'If you report a clip, a shared vault or a vault member, Vault sends a report to our report‑handling provider, Formspree, which emails it to CoastLab. We review every report within 24 hours. A report includes the clip’s name or the vault’s title (or, for a member, their display name), the clip’s identifier, the Apple user record identifier of the sender, vault owner or member and the original author’s identifier, a timestamp, the type of report (clip, shared-vault clip, vault or member), the reason you choose, the shared vault’s identifier for vault reports, and the description you write. This information is used solely to review reports and enforce our content and safety rules. (The reported audio itself is not transmitted with the report.)',
       },
       { sub: 'i. Microphone' },
       {
@@ -85,9 +88,10 @@ const sections = [
       {
         list: [
           <><strong className="text-white/85">Read‑write membership:</strong> shared‑vault content is read‑write between members. Any member can add clips, and any member can delete any clip in that vault, rename the vault, or change its cover image.</>,
-          <><strong className="text-white/85">Visible display names:</strong> members of a shared vault can see each other’s display names (or, if no display name is set, the name associated with your Apple Account) and the picture color you choose (or a default color).</>,
+          <><strong className="text-white/85">Visible display names:</strong> members of a shared vault can see each other’s display names (or, if no display name is set, the name associated with your Apple Account), the picture color you choose (or a default color) and the emoji you choose.</>,
+          <><strong className="text-white/85">Sending and saving vault clips:</strong> any member can send or save a clip from a shared vault. This makes a copy in their own Vault, shown as sent by them and originally by its author, and people who receive it can see the author’s name and account identifier. Deleting the vault clip doesn’t remove copies.</>,
           <><strong className="text-white/85">Offline caching beyond 24 hours:</strong> unlike single clips you receive in a chat, clips in shared vaults are cached on your device beyond 24 hours so the vault stays available offline. This cached copy is removed when you leave or delete the vault, clear Vault’s data, or remove the app.</>,
-          <><strong className="text-white/85">Invite links:</strong> when you invite people to a shared vault, Vault stores a small invite record in Vault’s public iCloud database. It contains a random code, the one‑time links used to join, the date it was made, and Apple’s identifier for the vault’s owner. It contains no clips, titles or names. When you reset the link, remove someone or delete the vault, the record is emptied and kept, so that an old link can never be reused. Our ban list (identifiers of banned clips or senders) is also kept in the public database.</>,
+          <><strong className="text-white/85">Invite links:</strong> anyone with an invite link can see the vault’s name, cover and number of members. They can join until it’s full or the owner resets the link. When you invite people to a shared vault, Vault stores a small invite record in Vault’s public iCloud database. It contains a random code, the one‑time links used to join, the date it was made, and Apple’s identifier for the vault’s owner. It contains no clips, titles or names. When you reset the link, remove someone or delete the vault, the record is emptied and kept, so that an old link can never be reused. Our ban list (identifiers of banned clips or senders) is also kept in the public database.</>,
         ],
       },
       { sub: 'm. Purchases (Vault Plus)' },
