@@ -19,8 +19,15 @@ export default function Join() {
   useEffect(() => {
     const prev = document.title
     document.title = 'You’re invited to a shared vault'
+    // join.html ships with noindex (vite.config.js). Take it out on leaving, so it doesn't
+    // stick to the next page, and put it back if the visitor returns.
+    const robots = document.querySelector('meta[name="robots"]') ?? document.createElement('meta')
+    robots.name = 'robots'
+    robots.content = 'noindex'
+    document.head.appendChild(robots)
     return () => {
       document.title = prev
+      robots.remove()
     }
   }, [])
 
